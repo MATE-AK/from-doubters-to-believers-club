@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>From Doubters To Believers's Club | Liverpool Fixtures &amp; Results</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--red:#c8102e;--deep:#8b0a1f;--ink:#12060a;--card:#1f0c11;--line:#3a1820;--gold:#f6eb61;--teal:#00b2a9;--text:#fff;--muted:#c9a9b0;--win:#2ecc71;--draw:#9a9aa5}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",-apple-system,Roboto,Helvetica,Arial,sans-serif;background:var(--ink);color:var(--text)}
+button{font:inherit;cursor:pointer}
+.hero{position:relative;height:320px;overflow:hidden;background:linear-gradient(180deg,#240308,#6e0a1a 75%,#3d0610);background-size:cover;background-position:center}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,#0000 0%,#0000 35%,#12060acc 95%)}
+.hero .txt{position:absolute;left:0;right:0;bottom:26px;z-index:2;text-align:center;padding:0 12px}
+.hero h1{margin:0;font-size:clamp(1rem,4.6vw,1.45rem);line-height:1.15;letter-spacing:.16em;font-weight:900;text-shadow:0 3px 12px #0008}
+.hero .big{font-size:clamp(1.7rem,7vw,3rem);letter-spacing:.08em}
+.hero p{margin:8px 0 0;color:var(--gold);letter-spacing:.28em;font-weight:800;font-size:.95rem;text-shadow:0 2px 8px #000}
+.tl{position:absolute;top:12px;left:12px;z-index:3;display:flex;gap:5px}
+.tl .edit{position:static;padding:7px 8px;font-size:.74rem}
+.prow{display:flex;align-items:center;gap:12px;padding:7px 0;border-top:1px solid var(--line);font-size:.92rem}
+.pn{width:34px;height:34px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-weight:800;font-size:.85rem;flex:none}
+.prow .nat{margin-left:auto;font-size:.72rem;color:var(--muted);letter-spacing:.1em}
+.tag{font-size:.62rem;background:#ffffff18;border-radius:6px;padding:2px 6px;color:var(--gold);margin-left:6px}
+.logo{position:absolute;left:50%;top:22px;height:120px;transform:translateX(-50%);z-index:1;display:none}
+.modal{position:fixed;inset:0;background:#000c;display:none;place-items:center;z-index:9;padding:20px}
+.modal.on{display:grid}
+.hbox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;width:100%;max-width:440px;max-height:88vh;overflow:auto}
+.hbox h3{margin:0 0 4px;color:var(--gold);letter-spacing:.12em}
+.hsec{margin-top:16px}
+.hsec h4{display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;font-size:.95rem}
+.hsec h4 span{background:var(--red);border-radius:999px;padding:2px 12px;font-size:.85rem}
+.hrow{display:flex;gap:12px;padding:7px 0;border-top:1px solid var(--line);font-size:.88rem}
+.hrow b{color:var(--gold);width:64px;flex:none}
+.hrow i{display:block;font-style:normal;font-size:.72rem;color:var(--muted)}
+.hrow i.as{color:#8fc7ff;margin-top:2px}
+.modal .box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;max-width:380px;text-align:center}
+.modal a{display:block;background:var(--red);color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:12px;margin:10px 0}
+.edit{position:absolute;top:12px;right:12px;z-index:3;background:#0007;color:#fff;border:1px solid #fff5;border-radius:999px;padding:7px 16px;font-weight:700;backdrop-filter:blur(4px)}
+main{max-width:680px;margin:0 auto;padding:0 16px 40px}
+.next{margin:16px 0 0;position:relative;z-index:2;background:linear-gradient(135deg,var(--red),var(--deep));border-radius:18px;padding:16px;box-shadow:0 10px 30px #0008;border:1px solid #ffffff22}
+.next small{color:var(--gold);letter-spacing:.2em;font-weight:800;font-size:.68rem}
+.vs{display:flex;align-items:center;justify-content:space-around;margin:12px 0 6px}
+.vs .t{text-align:center;font-weight:700;font-size:.85rem;width:30%}
+.vs .mid{font-weight:900;font-size:1.2rem;color:var(--gold)}
+.cd{text-align:center;font-size:.85rem;color:#ffe9ec}
+.cd b{font-size:1.1rem}
+.form{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin:18px 0 4px}
+.tbtns{margin-left:auto;display:flex;gap:5px}
+.tbtn{background:var(--card);border:1px solid var(--red);color:#fff;border-radius:999px;padding:6px 9px;font-size:.72rem;font-weight:800;letter-spacing:.02em}
+.tbl{width:100%;border-collapse:collapse;font-size:.8rem;margin-top:10px}
+.tbl th{color:var(--muted);font-size:.64rem;letter-spacing:.08em;font-weight:700;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line)}
+.tbl td{padding:7px 3px;text-align:right;border-bottom:1px solid #ffffff10;font-variant-numeric:tabular-nums}
+.tbl th:nth-child(2),.tbl td:nth-child(2){text-align:left}
+.tbl td:nth-child(2){font-weight:600;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tbl td:first-child{text-align:left;color:var(--muted);border-left:3px solid transparent;padding-left:5px;width:26px}
+.tbl td:last-child{font-weight:800;color:var(--gold)}
+.tbl tr.me td{background:#c8102e55;color:#fff}
+.tbl tr.z1 td:first-child{border-left-color:#2ecc71}.tbl tr.z2 td:first-child{border-left-color:#4aa3ff}.tbl tr.z3 td:first-child{border-left-color:#f0b429}.tbl tr.z4 td:first-child{border-left-color:#ff4d5e}
+.leg{font-size:.7rem;color:var(--muted);margin-top:10px;line-height:1.7}
+.leg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin:0 4px 0 8px;vertical-align:middle}
+.form span.l{font-size:.7rem;letter-spacing:.2em;color:var(--muted);font-weight:700;margin-right:4px}
+.dot{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.72rem;color:#fff}
+.W{background:var(--win)}.D{background:var(--draw)}.L{background:var(--red)}
+.stats{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:12px 0 0}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:10px;text-align:center;padding:8px 2px}
+.stats b{display:block;font-size:1.05rem}
+.stats span{font-size:.6rem;letter-spacing:.12em;color:var(--muted)}
+.stats .pt{background:linear-gradient(135deg,var(--red),var(--deep));border-color:var(--red)}
+.stats .pt b{color:var(--gold)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:none}
+.chip{display:flex;align-items:center;gap:7px;white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:9px 16px;background:var(--card);color:var(--muted);font-weight:700}
+.chip svg{width:16px;height:16px;fill:currentColor}
+.chip.on{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 4px 14px #c8102e66}
+h2{font-size:.78rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin:26px 0 10px;display:flex;align-items:center;gap:10px}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.row{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:14px;padding:12px;margin-bottom:9px}
+.row.W{border-left-color:var(--win)}.row.D{border-left-color:var(--draw)}.row.L{border-left-color:var(--red)}
+.row.W{background:linear-gradient(90deg,#1e7f4a55,var(--card) 70%);border-color:#2ecc7155}
+.row.L{background:linear-gradient(90deg,#d6283a66,var(--card) 70%);border-color:#ff4d5e66}
+.row.W .score{background:#2ecc71;border-color:#2ecc71;color:#06210f}
+.row.L .score{background:#e5283f;border-color:#e5283f;color:#fff}
+.row.W{border-left-color:#2ecc71}.row.L{border-left-color:#ff3b4f}
+.bd{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;font-size:.85rem;color:#fff;background-size:cover;background-position:center;border:2px solid #ffffff30;background-color:#444}
+.bd.lfc{background:radial-gradient(circle,var(--red),var(--deep));color:var(--gold);font-size:.7rem;letter-spacing:.04em}
+.info{flex:1;min-width:0}.teams{font-weight:700;font-size:.95rem}
+.sub{font-size:.76rem;color:var(--muted);margin-top:2px}
+.score{background:#0006;border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-weight:900;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.hawrap{text-align:right;max-width:118px;flex:none}
+.hawrap .ha,.hawrap .score{display:inline-block}
+.stad{font-size:.68rem;color:var(--muted);margin-top:4px;line-height:1.2}
+.ha{font-size:.7rem;font-weight:800;letter-spacing:.1em;padding:5px 9px;border-radius:6px;background:#ffffff14;color:var(--gold)}
+.msg{color:var(--muted);font-size:.9rem;padding:14px;text-align:center;border:1px dashed var(--line);border-radius:12px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:16px 0}
+.panel h3{margin:0 0 8px;font-size:.9rem;color:var(--gold)}
+.panel input,.panel select{padding:10px;border-radius:8px;border:1px solid var(--line);background:#0006;color:#fff;margin:3px 3px 3px 0;font:inherit;max-width:100%}
+.panel input.n{width:62px}
+.go{background:var(--red);color:#fff;border:0;border-radius:8px;padding:10px 16px;font-weight:700}
+.sm{background:transparent;border:1px solid var(--muted);color:var(--text);border-radius:6px;padding:5px 9px;font-size:.72rem}
+.sm.del{color:#ff8c9a;border-color:#ff8c9a}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.ctl{display:flex;flex-direction:column;gap:4px}
+footer{text-align:center;color:var(--muted);font-size:.72rem;letter-spacing:.2em;margin-top:30px}
+
+/* LFC dashboard refresh */
+:root{color-scheme:dark;--ink:#090407;--card:#190a0e;--line:#45202a;--red:#d31335;--deep:#76091d;--gold:#f3d66b;--muted:#cbb6bb}
+body{background:radial-gradient(ellipse at 50% -18%,#641124 0%,#18070d 42%,#090407 78%);min-height:100vh}
+.hero{height:clamp(270px,42vw,390px);background-color:#650d20}
+.hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#09040766,transparent 35%,transparent 65%,#09040766)}
+.hero .txt{bottom:clamp(20px,5vw,38px)}
+.hero .big{font-size:clamp(1.8rem,7vw,3.6rem);letter-spacing:.08em;line-height:1;text-shadow:0 5px 25px #000b}
+main{max-width:820px;padding-left:clamp(14px,3vw,24px);padding-right:clamp(14px,3vw,24px)}
+.next{border-radius:20px;box-shadow:0 18px 48px #0009;border:1px solid #ffffff24}
+.row,.panel,.hbox{box-shadow:0 8px 26px #0003}
+.row{transition:transform .16s ease,border-color .16s ease}
+.row:focus-within,.row:hover{transform:translateY(-1px);border-color:#a94a5c}
+.chip{transition:background .16s ease,color .16s ease;min-height:42px}
+.chip:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+button:disabled{opacity:.5;cursor:not-allowed}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.stats div{padding:10px 4px}
+.stats b{font-size:1.2rem}
+.stats span{font-size:.65rem}
+.tbl{font-size:.76rem}
+.tbl th,.tbl td{padding:8px 4px}
+.tbl tr.me td{background:#c8102e66}
+.panel input,.panel select{min-height:42px}
+.go,.sm,.tbtn{min-height:36px}
+.modal{backdrop-filter:blur(8px)}
+footer{padding-bottom:18px}
+@media(min-width:650px){.stats{grid-template-columns:repeat(8,minmax(0,1fr))}.hero .tl{left:max(16px,calc((100vw - 820px)/2))}}
+@media(max-width:420px){.hero .tl{gap:3px}.tl .edit{font-size:.65rem;padding:6px}.edit#toggle{font-size:.7rem}.prow{font-size:.82rem}.prow .nat{font-size:.65rem}.hawrap{max-width:96px}.score{padding:5px 8px}.row{gap:8px;padding:10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+</style>
+</head>
+<body>
+<div class="hero" id="hero">
+  <svg viewBox="0 0 800 230" preserveAspectRatio="xMidYMax slice" id="art">
+    <defs><radialGradient id="g"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+    <g id="stad">
+    <circle cx="230" cy="50" r="46" fill="url(#g)"/><circle cx="570" cy="50" r="46" fill="url(#g)"/>
+    <g stroke="#1a0206" stroke-width="5"><line x1="230" y1="50" x2="230" y2="200"/><line x1="570" y1="50" x2="570" y2="200"/></g>
+    <g fill="#1a0206"><rect x="210" y="40" width="40" height="22" rx="3"/><rect x="550" y="40" width="40" height="22" rx="3"/>
+    <polygon points="0,230 0,160 90,140 260,128 540,128 710,140 800,160 800,230"/></g>
+    <g fill="#fff" opacity=".55"><circle cx="220" cy="48" r="2.5"/><circle cx="230" cy="48" r="2.5"/><circle cx="240" cy="48" r="2.5"/><circle cx="560" cy="48" r="2.5"/><circle cx="570" cy="48" r="2.5"/><circle cx="580" cy="48" r="2.5"/></g>
+    <g fill="#f6eb61" opacity=".35"><circle cx="150" cy="158" r="2"/><circle cx="300" cy="150" r="2"/><circle cx="400" cy="148" r="2"/><circle cx="500" cy="150" r="2"/><circle cx="650" cy="158" r="2"/></g>
+    <rect x="0" y="195" width="800" height="40" fill="#12060a"/><path d="M0 197 H800" stroke="#ffffff30" stroke-width="2"/>
+    </g>
+    <g id="bird" fill="#f6eb61" stroke="none" transform="translate(0,-2)">
+      <path d="M404 84 C430 54 458 40 476 22 C474 50 466 76 446 98 C436 104 420 102 404 94Z"/>
+      <path d="M424 98 C446 104 462 118 474 136 C452 134 436 128 420 116Z"/>
+      <ellipse cx="404" cy="92" rx="27" ry="21" transform="rotate(-18 404 92)"/>
+      <path d="M392 80 C378 68 374 56 382 44" stroke="#f6eb61" stroke-width="12" stroke-linecap="round" fill="none"/>
+      <circle cx="381" cy="42" r="8.5"/>
+      <path d="M374 38 L352 46 L360 49 L374 48Z"/>
+      <path d="M353 47 C344 52 340 58 338 64 C348 62 354 56 358 49Z" fill="#7bd88f"/>
+      <g stroke="#f6eb61" stroke-width="4" stroke-linecap="round"><line x1="398" y1="110" x2="394" y2="130"/><line x1="412" y1="112" x2="414" y2="130"/><line x1="388" y1="131" x2="400" y2="131"/><line x1="408" y1="131" x2="420" y2="131"/></g>
+      <circle cx="379" cy="40" r="1.8" fill="#12060a"/>
+    </g>
+  </svg>
+  <img class="logo" id="logo" alt="">
+  <div class="shade"></div>
+  <div class="tl"><button class="edit" id="anthem">🎵 Anthem</button><button class="edit" id="hist">🏆 History</button><button class="edit" id="players">👥 Players</button></div>
+  <button class="edit" id="toggle">Edit</button>
+  <div class="txt"><h1><span class="big">FROM DOUBTERS</span><br>TO BELIEVERS'S CLUB</h1><p>YOU'LL NEVER WALK ALONE</p></div>
+</div>
+<div class="modal" id="modal"><div class="box">
+  <h3 style="margin:0;color:var(--gold)">You'll Never Walk Alone</h3>
+  <p class="sub">The lyrics are copyrighted, so open them from an official source.</p>
+  <a target="_blank" rel="noopener" href="https://www.google.com/search?q=You%27ll+Never+Walk+Alone+lyrics">📜 Find the lyrics</a>
+  <a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=You%27ll+Never+Walk+Alone+Anfield+Kop">▶ Watch at Anfield</a>
+  <button class="sm" id="mclose">Close</button></div></div>
+<div class="modal" id="hmodal"><div class="hbox" id="hbox"></div></div>
+<div class="modal" id="tmodal"><div class="hbox" id="tbox"></div></div>
+<div class="modal" id="pmodal"><div class="hbox" id="pbox"></div></div>
+<main>
+  <div id="next"></div>
+  <div id="chips" class="chips"></div>
+
+  <div id="admin" class="panel" hidden>
+    <h3>Add a competition</h3>
+    <input id="cname" placeholder="e.g. Premier League"><button class="go" id="addc">Add</button>
+    <h3 style="margin-top:16px">Add a match to <span id="cur"></span></h3>
+    <div class="sub">Enter kick-off in Swedish time</div>
+    <input id="mdate" type="datetime-local">
+    <input id="mopp" placeholder="Opponent">
+    <input id="mstad" placeholder="Stadium (optional)">
+    <select id="mha"><option value="H">Home</option><option value="A">Away</option></select><br>
+    <span class="sub">Score, leave blank if not played yet:</span>
+    <input id="ms1" class="n" type="number" min="0" placeholder="LFC">
+    <input id="ms2" class="n" type="number" min="0" placeholder="Opp">
+    <button class="go" id="addm">Add match</button>
+    <div class="tools">
+      <button class="sm" id="himg">Set banner photo</button>
+      <button class="sm" id="limg">Upload official crest</button>
+      <button class="sm" id="hreset">Reset banner</button>
+      <button class="sm del" id="delc">Delete this competition</button>
+      <button class="sm" id="exp">Export backup</button>
+      <button class="sm" id="imp">Import backup</button>
+    </div>
+    <div class="sub" style="margin-top:8px">Tip: tap "Badge" on a match to upload that opponent's crest (used on the red next-match cards).</div>
+    <input type="file" id="file" accept=".json" hidden>
+    <input type="file" id="pic" accept="image/*" hidden>
+  </div>
+
+  <div class="form" id="form"></div>
+  <div class="stats" id="stats"></div>
+  <div id="cnext"></div>
+  <h2>Results</h2><div id="results"></div>
+  <h2>Upcoming fixtures</h2><div id="fixtures"></div><div id="pending-wrap" hidden><h2>Past matches to update</h2><div id="pending"></div></div>
+  <footer>YNWA · KICK-OFF TIMES ARE SWEDISH TIME<br><span id="feed-status">Automatic fixture feed: connecting…</span></footer>
+</main>
+<script>
+const KEY = "lfc-manual-v3", SKEY = "lfc-settings-v1";
+let curPL = false, data = load(), set = loadSet(), sel = data.comps[0]?.id || null, editing = false, picFor = null;
+const $ = id => document.getElementById(id);
+const TROPHY = '<svg viewBox="0 0 24 24"><path d="M6 3h12v3h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 15.9V18h3v3H8v-3h3v-2.1A5 5 0 0 1 7.3 13H7a4 4 0 0 1-4-4V6h3V3Zm-1 5v1a2 2 0 0 0 1 1.7V8H5Zm14 0h-1v2.7A2 2 0 0 0 19 9V8Z"/></svg>';
+
+function load() {
+  try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.comps) return migrate(d); } catch (e) {}
+  return migrate(JSON.parse('{"comps":[{"id":"c0","name":"Premier League","matches":[{"id":"pl1","date":"2026-08-23T00:00","opp":"Newcastle United","ha":"A","hs":2,"as":2},{"id":"pl2","date":"2026-08-29T00:00","opp":"Nottingham Forest","ha":"H","hs":2,"as":2},{"id":"pl3","date":"2026-09-04T00:00","opp":"Ipswich Town","ha":"A","hs":2,"as":0},{"id":"pl4","date":"2026-09-12T00:00","opp":"Fulham","ha":"H","hs":0,"as":0},{"id":"pl5","date":"2026-09-20T00:00","opp":"AFC Bournemouth","ha":"A","hs":1,"as":0},{"id":"pl6","date":"2026-10-11T00:00","opp":"Manchester City","ha":"H","hs":0,"as":3},{"id":"pl7","date":"2026-10-17T00:00","opp":"Brentford","ha":"A","hs":2,"as":1},{"id":"pl8","date":"2026-10-25T00:00","opp":"Brighton","ha":"H","hs":2,"as":0},{"id":"pl9","date":"2026-11-01T00:00","opp":"Arsenal","ha":"H","hs":0,"as":1},{"id":"pl10","date":"2026-11-08T00:00","opp":"Crystal Palace","ha":"A","hs":3,"as":1},{"id":"pl11","date":"2026-11-22T00:00","opp":"Manchester United","ha":"H","hs":4,"as":0},{"id":"pl12","date":"2026-11-29T00:00","opp":"Everton","ha":"A","hs":1,"as":1},{"id":"pl13","date":"2026-12-02T20:00","opp":"Sunderland","ha":"H","hs":2,"as":1},{"id":"pl14","date":"2026-12-05T15:00","opp":"Chelsea","ha":"A","hs":0,"as":3},{"id":"pl15","date":"2026-12-12T15:00","opp":"Leeds United","ha":"H","hs":0,"as":0},{"id":"pl16","date":"2026-12-19T17:30","opp":"Tottenham Hotspur","ha":"H","hs":2,"as":1},{"id":"pl17","date":"2026-12-26T17:30","opp":"Hull City","ha":"A","hs":1,"as":1},{"id":"pl18","date":"2026-12-30T20:15","opp":"Aston Villa","ha":"A","hs":5,"as":2},{"id":"pl19","date":"2027-01-02T15:00","opp":"Coventry City","ha":"H","hs":null,"as":null},{"id":"pl20","date":"2027-01-05T20:15","opp":"Sunderland","ha":"A","hs":null,"as":null},{"id":"pl21","date":"2027-01-16T15:00","opp":"Crystal Palace","ha":"H","hs":null,"as":null},{"id":"pl22","date":"2027-01-24T16:30","opp":"Manchester United","ha":"A","hs":null,"as":null},{"id":"pl23","date":"2027-01-30T12:30","opp":"Everton","ha":"H","hs":null,"as":null},{"id":"pl24","date":"2027-02-06T15:00","opp":"Arsenal","ha":"A","hs":null,"as":null},{"id":"pl25","date":"2027-02-10T20:00","opp":"Coventry City","ha":"A","hs":null,"as":null},{"id":"pl26","date":"2027-02-20T15:00","opp":"Hull City","ha":"H","hs":null,"as":null},{"id":"pl27","date":"2027-02-27T15:00","opp":"Tottenham Hotspur","ha":"A","hs":null,"as":null},{"id":"pl28","date":"2027-03-03T20:00","opp":"Aston Villa","ha":"H","hs":null,"as":null},{"id":"pl29","date":"2027-03-13T15:00","opp":"Ipswich Town","ha":"H","hs":null,"as":null},{"id":"pl30","date":"2027-03-20T15:00","opp":"Fulham","ha":"A","hs":null,"as":null},{"id":"pl31","date":"2027-04-10T15:00","opp":"Newcastle United","ha":"H","hs":null,"as":null},{"id":"pl32","date":"2027-04-17T15:00","opp":"Nottingham Forest","ha":"A","hs":null,"as":null},{"id":"pl33","date":"2027-04-24T15:00","opp":"Leeds United","ha":"A","hs":null,"as":null},{"id":"pl34","date":"2027-05-01T15:00","opp":"Chelsea","ha":"H","hs":null,"as":null},{"id":"pl35","date":"2027-05-08T15:00","opp":"Manchester City","ha":"A","hs":null,"as":null},{"id":"pl36","date":"2027-05-15T15:00","opp":"Brentford","ha":"H","hs":null,"as":null},{"id":"pl37","date":"2027-05-23T15:00","opp":"Brighton","ha":"A","hs":null,"as":null},{"id":"pl38","date":"2027-05-30T16:00","opp":"AFC Bournemouth","ha":"H","hs":null,"as":null}]},{"id":"c1","name":"Champions League","matches":[{"id":"cl39","date":"2026-09-09T20:00","opp":"Atletico Madrid","ha":"H","hs":2,"as":1,"note":"League phase"},{"id":"cl40","date":"2026-10-14T17:45","opp":"LASK Linz","ha":"A","hs":6,"as":3,"note":"League phase"},{"id":"cl41","date":"2026-10-20T20:00","opp":"Villarreal","ha":"H","hs":4,"as":3,"note":"League phase"},{"id":"cl42","date":"2026-11-04T17:45","opp":"Fenerbahce","ha":"A","hs":2,"as":3,"note":"League phase"},{"id":"cl43","date":"2026-11-25T20:00","opp":"Club Brugge","ha":"A","hs":3,"as":0,"note":"League phase"},{"id":"cl44","date":"2026-12-09T20:00","opp":"FC Porto","ha":"H","hs":1,"as":2,"note":"League phase"},{"id":"cl45","date":"2027-01-19T20:00","opp":"Inter Milan","ha":"A","hs":null,"as":null,"note":"League phase"},{"id":"cl46","date":"2027-01-27T20:00","opp":"Lens","ha":"H","hs":null,"as":null,"note":"League phase"}]},{"id":"c2","name":"FA Cup","matches":[{"id":"fa50","date":"2027-01-10T00:00","opp":"Nottingham Forest","ha":"A","hs":null,"as":null,"note":"Third round \u00b7 date TBC (9\u201310 Jan)"}]},{"id":"c3","name":"Carabao Cup","matches":[{"id":"lc47","date":"2026-09-15T00:00","opp":"Tottenham Hotspur","ha":"H","hs":3,"as":1,"note":"Third round"},{"id":"lc48","date":"2026-10-28T00:00","opp":"Chelsea","ha":"H","hs":1,"as":1,"note":"Fourth round \u00b7 won 6-5 on penalties"},{"id":"lc49","date":"2026-12-16T20:00","opp":"AFC Bournemouth","ha":"H","hs":4,"as":2,"note":"Quarter-final"}]},{"id":"c4","name":"Friendlies","matches":[{"id":"fr51","date":"2026-07-25T00:00","opp":"Sunderland","ha":"H","hs":4,"as":2,"note":"Pre-season friendly"},{"id":"fr52","date":"2026-07-29T00:00","opp":"Wrexham","ha":"H","hs":1,"as":0,"note":"Pre-season friendly"},{"id":"fr53","date":"2026-08-02T00:00","opp":"Leeds United","ha":"H","hs":2,"as":4,"note":"Pre-season friendly"},{"id":"fr54","date":"2026-08-09T00:00","opp":"AS Monaco","ha":"H","hs":2,"as":3,"note":"Pre-season friendly"},{"id":"fr55","date":"2026-08-16T00:00","opp":"Como","ha":"H","hs":2,"as":0,"note":"Pre-season friendly"},{"id":"fr56","date":"2026-08-16T00:00","opp":"Como","ha":"H","hs":0,"as":0,"note":"Pre-season friendly (2nd game)"}]}]}'));
+}
+// Stored kick-offs were UK time; Sweden is always +1h. Midnight (00:00) means "time unknown" and is left alone.
+function shift(iso) {
+  const m = iso.match(/^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d)$/);
+  if (!m || (m[4] === "00" && m[5] === "00")) return iso;
+  return new Date(Date.UTC(+m[1], m[2] - 1, +m[3], +m[4], +m[5]) + 36e5).toISOString().slice(0, 16);
+}
+function migrate(d) {
+  if (!d || !Array.isArray(d.comps)) return { comps: [], tz: "SE" };
+  d.comps = d.comps.filter(c => c && typeof c.name === "string" && Array.isArray(c.matches));
+  d.comps.forEach(c => {
+    c.matches = c.matches.filter(m => m && typeof m.opp === "string" && m.date);
+    c.matches.forEach(m => {
+      if (m.hs === "" || m.hs === undefined) m.hs = null;
+      if (m.as === "" || m.as === undefined) m.as = null;
+      if (!m.id) m.id = "m" + Math.random().toString(36).slice(2, 10);
+      if (m.ha !== "A") m.ha = "H";
+    });
+  });
+  if (d.tz !== "SE") { d.comps.forEach(c => c.matches.forEach(x => x.date = shift(x.date))); d.tz = "SE"; }
+  return d;
+}
+function loadSet() { try { return JSON.parse(localStorage.getItem(SKEY)) || { crests: {}, hero: "" }; } catch (e) { return { crests: {}, hero: "" }; } }
+function applyVerified2026Results() {
+  const pl = data.comps.find(c => /premier league/i.test(c.name));
+  if (pl) {
+    const results = {
+      "2026-12-19": ["Tottenham Hotspur", "H", 2, 1],
+      "2026-12-26": ["Hull City", "A", 1, 1],
+      "2026-12-30": ["Aston Villa", "A", 5, 2]
+    };
+    for (const m of pl.matches) {
+      const r = results[(m.date || "").slice(0, 10)];
+      if (r) Object.assign(m, { opp: r[0], ha: r[1], hs: r[2], as: r[3] });
+    }
+  }
+  let cup = data.comps.find(c => /carabao cup|league cup/i.test(c.name));
+  if (!cup) { cup = { id: "carabao-cup", name: "Carabao Cup", matches: [] }; data.comps.push(cup); }
+  cup.name = "Carabao Cup";
+  const cupResults = [
+    { date: "2026-09-15T00:00", opp: "Tottenham Hotspur", ha: "H", hs: 3, as: 1, note: "Third round" },
+    { date: "2026-10-28T00:00", opp: "Chelsea", ha: "H", hs: 1, as: 1, note: "Fourth round · Liverpool won 6-5 on penalties" },
+    { date: "2026-12-16T20:00", opp: "AFC Bournemouth", ha: "H", hs: 4, as: 2, note: "Quarter-final" }
+  ];
+  for (const r of cupResults) {
+    const m = cup.matches.find(x => (x.date || "").slice(0, 10) === r.date.slice(0, 10));
+    if (m) Object.assign(m, r); else cup.matches.push({ id: "carabao-" + r.date.slice(0,10), ...r });
+  }
+  const semis = [
+    { id: "carabao-semi-1", date: "2027-01-13T20:00", opp: "Crystal Palace", ha: "H", hs: null, as: null, note: "Semi-final · first leg" },
+    { id: "carabao-semi-2", date: "2027-02-03T20:00", opp: "Crystal Palace", ha: "A", hs: null, as: null, note: "Semi-final · second leg" }
+  ];
+  for (const r of semis) if (!cup.matches.some(x => x.id === r.id)) cup.matches.push(r);
+  cup.matches.sort((a,b) => new Date(a.date) - new Date(b.date));
+  try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
+}
+applyVerified2026Results();
+function save() { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {} render(); }
+function saveSet() { try { localStorage.setItem(SKEY, JSON.stringify(set)); } catch (e) { alert("Image too large to store."); } render(); }
+const cur = () => data.comps.find(c => c.id === sel);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const key = n => n.trim().toLowerCase();
+
+function badge(name) {
+  const img = set.crests[key(name)];
+  if (img) return `<div class="bd" style="background-image:url(${img})"></div>`;
+  let h = 0; for (const ch of name) h = (h * 31 + ch.charCodeAt(0)) % 360;
+  const ini = name.split(/\s+/).map(w => w[0]).join("").slice(0, 3).toUpperCase();
+  return `<div class="bd" style="background:hsl(${h},45%,35%)">${esc(ini)}</div>`;
+}
+const STAD = { "Newcastle United":"St James' Park","Nottingham Forest":"City Ground","Ipswich Town":"Portman Road","Fulham":"Craven Cottage",
+ "AFC Bournemouth":"Vitality Stadium","Manchester City":"Etihad Stadium","Brentford":"Gtech Community Stadium","Brighton":"Amex Stadium",
+ "Arsenal":"Emirates Stadium","Crystal Palace":"Selhurst Park","Manchester United":"Old Trafford","Everton":"Hill Dickinson Stadium",
+ "Sunderland":"Stadium of Light","Chelsea":"Stamford Bridge","Leeds United":"Elland Road","Tottenham Hotspur":"Tottenham Hotspur Stadium",
+ "LASK Linz":"Raiffeisen Arena","Fenerbahce":"Şükrü Saracoğlu Stadium","Club Brugge":"Jan Breydel Stadium","Hull City":"MKM Stadium","Aston Villa":"Villa Park","Coventry City":"Coventry Building Society Arena","Inter Milan":"San Siro","Lens":"Stade Bollaert-Delelis" };
+const withWord = n => !n || /stadium|stade|arena/i.test(n) ? n : n + " Stadium";
+const stadium = m => withWord(m.stad || (/friendl/i.test(cur()?.name || "") ? "" : m.ha === "H" ? "Anfield" : STAD[m.opp] || ""));
+const lfc = '<div class="bd lfc">LFC</div>';
+
+const HIST = [
+ { name: "League Champions", sub: "First Division / Premier League", items: [
+  ["1900–01","Tom Watson"],["1905–06","Tom Watson"],["1921–22","David Ashworth"],["1922–23","Matt McQueen","took over from Ashworth in Feb 1923"],
+  ["1946–47","George Kay"],["1963–64","Bill Shankly"],["1965–66","Bill Shankly"],["1972–73","Bill Shankly"],
+  ["1975–76","Bob Paisley"],["1976–77","Bob Paisley"],["1978–79","Bob Paisley"],["1979–80","Bob Paisley"],
+  ["1981–82","Bob Paisley"],["1982–83","Bob Paisley"],["1983–84","Joe Fagan"],["1985–86","Kenny Dalglish","player-manager"],
+  ["1987–88","Kenny Dalglish"],["1989–90","Kenny Dalglish"],["2019–20","Jürgen Klopp","first Premier League title"],["2024–25","Arne Slot"]] },
+ { name: "European Cup / Champions League", sub: "", items: [
+  ["1976–77","Bob Paisley"],["1977–78","Bob Paisley"],["1980–81","Bob Paisley"],["1983–84","Joe Fagan"],["2004–05","Rafael Benítez"],["2018–19","Jürgen Klopp"]] },
+ { name: "UEFA Cup / Europa League", sub: "", items: [
+  ["1972–73","Bill Shankly"],["1975–76","Bob Paisley"],["2000–01","Gérard Houllier","part of the cup treble"]] },
+ { name: "FA Cup", sub: "", items: [
+  ["1964–65","Bill Shankly"],["1973–74","Bill Shankly"],["1985–86","Kenny Dalglish","player-manager"],["1988–89","Kenny Dalglish"],
+  ["1991–92","Graeme Souness"],["2000–01","Gérard Houllier"],["2005–06","Rafael Benítez"],["2021–22","Jürgen Klopp"]] },
+ { name: "League Cup", sub: "", items: [
+  ["1980–81","Bob Paisley"],["1981–82","Bob Paisley"],["1982–83","Bob Paisley"],["1983–84","Joe Fagan"],["1994–95","Roy Evans"],
+  ["2000–01","Gérard Houllier"],["2002–03","Gérard Houllier"],["2011–12","Kenny Dalglish"],["2021–22","Jürgen Klopp"],["2023–24","Jürgen Klopp"]] }
+];
+// Squad: Liverpool FC's official 25-man Premier League list (liverpoolfc.com) + U21s who are in the squad (UEFA squad list). [no, name, nation, youth?]
+const SQUAD = [
+ { pos: "Goalkeepers", p: [[1,"Alisson Becker","BRA"],[25,"Giorgi Mamardashvili","GEO"],[28,"Freddie Woodman","ENG"],[56,"Vítězslav Jaroš","CZE"]] },
+ { pos: "Defenders", p: [[2,"Joe Gomez","ENG"],[4,"Virgil van Dijk","NED"],[5,"Jérémy Jacquet","FRA",1],[6,"Milos Kerkez","HUN"],[12,"Conor Bradley","NIR"],[15,"Giovanni Leoni","ITA",1],
+   [21,"Kostas Tsimikas","GRE"],[30,"Jeremie Frimpong","NED"],[33,"Ronald Araújo","URU"],[44,"Luke Chambers","ENG"],[52,"Isaac Mabaya","ENG"]] },
+ { pos: "Midfielders", p: [["–","Wataru Endō","JPN"],[7,"Florian Wirtz","GER"],[8,"Dominik Szoboszlai","HUN"],[10,"Alexis Mac Allister","ARG"],[23,"Víctor Muñoz","ESP"],
+   [38,"Ryan Gravenberch","NED"],[42,"Trey Nyoni","ENG",1],[53,"James McConnell","ENG"]] },
+ { pos: "Forwards", p: [[9,"Alexander Isak","SWE"],[18,"Cody Gakpo","NED"],[22,"Hugo Ekitiké","FRA"],[29,"Bradley Barcola","FRA"],["–","Federico Chiesa","ITA"],
+   [67,"Lewis Koumas","WAL",1],[73,"Rio Ngumoha","ENG",1]] }
+];
+// League tables: team,P,W,D,L,GF,GA,Pts (snapshots; PL after matchweek 15 on 13 Dec 2026, CL after matchday 6 on 9 Dec 2026)
+const PLT = `Arsenal,15,10,4,1,25,12,34|Manchester City,15,8,4,3,30,20,28|Brighton,15,8,3,4,28,11,27|Liverpool,15,7,5,3,21,15,26|Brentford,15,6,7,2,28,13,25|Hull City,15,6,6,3,21,14,24|Leeds United,15,6,6,3,19,12,24|Chelsea,15,7,2,6,30,27,23|Aston Villa,15,5,7,3,27,23,22|Newcastle United,15,6,4,5,21,20,22|Bournemouth,15,6,4,5,21,21,22|Tottenham,15,5,5,5,16,15,20|Everton,15,4,6,5,17,21,18|Nottingham Forest,15,3,6,6,15,20,15|Coventry City,15,5,0,10,16,33,15|Fulham,15,2,7,6,15,20,13|Sunderland,15,3,4,8,12,23,13|Ipswich Town,15,3,3,9,18,31,12|Manchester United,15,2,5,8,19,32,11|Crystal Palace,15,3,2,10,20,36,11`;
+const CLT = `Real Madrid,6,6,0,0,22,10,18|Barcelona,6,5,0,1,20,8,15|Paris Saint-Germain,6,4,2,0,23,8,14|Como,6,4,1,1,20,6,13|Real Betis,6,4,1,1,10,6,13|Borussia Dortmund,6,4,1,1,10,7,13|Liverpool,6,4,0,2,18,12,12|Sporting CP,6,3,2,1,10,6,11|Arsenal,6,3,2,1,11,8,11|Aston Villa,6,3,1,2,13,8,10|Manchester City,6,3,1,2,15,11,10|Galatasaray,6,3,1,2,12,12,10|Inter Milan,6,3,0,3,11,8,9|FC Porto,6,3,0,3,9,8,9|Club Brugge,6,3,0,3,12,12,9|Villarreal,6,3,0,3,13,16,9|Fenerbahçe,6,2,3,1,9,13,9|Bayern Munich,6,2,2,2,16,12,8|Atlético Madrid,6,2,2,2,7,6,8|Manchester United,6,2,2,2,11,11,8|Shakhtar Donetsk,6,2,1,3,7,5,7|LASK,6,2,1,3,12,12,7|VfB Stuttgart,6,2,1,3,7,7,7|Viking,6,2,1,3,12,14,7|Napoli,6,2,1,3,10,14,7|RB Leipzig,6,2,1,3,9,13,7|Lille,6,2,1,3,7,11,7|Bodø/Glimt,6,2,1,3,5,13,7|Roma,6,1,3,2,12,10,6|Lens,6,2,0,4,9,19,6|PSV Eindhoven,6,1,2,3,5,10,5|Slavia Prague,6,1,1,4,10,13,4|AEK Athens,6,1,1,4,8,15,4|Feyenoord,6,1,0,5,6,15,3|Sabah,6,1,0,5,7,18,3|Slovan Bratislava,6,0,0,6,1,22,0`;
+const TABLES = {
+  pl: { title: "Premier League table", data: PLT, note: "After matchweek 15 · updated 13 Dec 2026",
+        zone: p => p <= 4 ? "z1" : p === 5 ? "z2" : p >= 18 ? "z4" : "",
+        legend: '<i style="background:#2ecc71"></i>Champions League <i style="background:#4aa3ff"></i>Europa League <i style="background:#ff4d5e"></i>Relegation' },
+  cl: { title: "Champions League table", data: CLT, note: "League phase after matchday 6 of 8 · 9 Dec 2026",
+        zone: p => p <= 8 ? "z1" : p <= 24 ? "z3" : "z4",
+        legend: '<i style="background:#2ecc71"></i>Last 16 (1–8) <i style="background:#f0b429"></i>Play-offs (9–24) <i style="background:#ff4d5e"></i>Out (25–36)' }
+};
+function showTable(k) {
+  const t = TABLES[k];
+  const rows = t.data.split("|").map((r, i) => { const a = r.split(","), n = a.slice(1).map(Number), gd = n[4] - n[5];
+    return `<tr class="${a[0] === "Liverpool" ? "me " : ""}${t.zone(i + 1)}"><td>${i + 1}</td><td>${esc(a[0])}</td><td>${n[0]}</td><td>${n[1]}</td><td>${n[2]}</td><td>${n[3]}</td><td>${gd > 0 ? "+" : ""}${gd}</td><td>${n[6]}</td></tr>`; }).join("");
+  $("tbox").innerHTML = `<h3>📊 ${t.title.toUpperCase()}</h3><div class="sub">${t.note}</div>
+    <table class="tbl"><thead><tr><th>#</th><th>TEAM</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>PTS</th></tr></thead><tbody>${rows}</tbody></table>
+    <div class="leg">${t.legend}</div><div class="sub" style="margin-top:8px">A snapshot, not live. It does not update by itself.</div>
+    <button class="go" style="width:100%;margin-top:14px" id="tclose">Close</button>`;
+  $("tmodal").classList.add("on");
+  $("tclose").onclick = () => $("tmodal").classList.remove("on");
+}
+$("tmodal").onclick = e => { if (e.target.id === "tmodal") $("tmodal").classList.remove("on"); };
+function showPlayers() {
+  $("pbox").innerHTML = '<h3>👥 PLAYERS 2026/27</h3><div class="sub">Head coach: <b style="color:#fff">Andoni Iraola</b> (ESP)</div>' +
+    SQUAD.map(g => `<div class="hsec"><h4>${g.pos}<span>${g.p.length}</span></h4>` +
+      g.p.map(x => `<div class="prow"><div class="pn">${x[0]}</div><div>${x[1]}${x[3] ? '<span class="tag">U21</span>' : ""}</div><div class="nat">${x[2]}</div></div>`).join("") + "</div>").join("") +
+    '<div class="sub" style="margin-top:14px">Source: Liverpool FC Premier League squad list for 2026/27 and the UEFA squad list. U21 players are not on the 25-man list but are in the squad. Squad changes can follow the January window. "–" means the shirt number was not confirmed.</div>' +
+    '<button class="go" style="width:100%;margin-top:14px" id="pclose">Close</button>';
+  $("pmodal").classList.add("on");
+  $("pclose").onclick = () => $("pmodal").classList.remove("on");
+}
+$("players").onclick = showPlayers;
+$("pmodal").onclick = e => { if (e.target.id === "pmodal") $("pmodal").classList.remove("on"); };
+// Assistants are stored once per era (by season start year) and looked up for every trophy, so nothing is repeated by hand.
+const ASSIST = [
+  [1959, 1967, "Bob Paisley (assistant) · Joe Fagan · Reuben Bennett"],
+  [1968, 1973, "Bob Paisley (assistant) · Joe Fagan · Ronnie Moran · Reuben Bennett"],
+  [1974, 1982, "Joe Fagan · Ronnie Moran · Reuben Bennett"],
+  [1983, 1984, "Ronnie Moran · Roy Evans · Reuben Bennett"],
+  [1985, 1985, "Ronnie Moran · Roy Evans · Reuben Bennett"],
+  [1986, 1990, "Ronnie Moran · Roy Evans"],
+  [1991, 1993, "Ronnie Moran (assistant from 1992) · Roy Evans"],
+  [1994, 1997, "Doug Livermore (assistant) · Ronnie Moran"],
+  [1998, 2003, "Phil Thompson (assistant)"],
+  [2004, 2009, "Pako Ayestarán (assistant)"],
+  [2011, 2011, "Steve Clarke (assistant)"],
+  [2018, 2023, "Pepijn Lijnders (assistant) · Peter Krawietz"],
+  [2024, 2024, "Sipke Hulshoff (first assistant coach) · Ruben Peeters (lead physical performance coach)"]
+];
+const assistantsFor = season => { const y = parseInt(season, 10), e = ASSIST.find(a => y >= a[0] && y <= a[1]); return e ? e[2] : ""; };
+let showAssist = true;
+function showHistory(keepScroll) {
+  const top = keepScroll === true ? $("hbox").scrollTop : 0;
+  $("hbox").innerHTML = '<h3>🏆 HISTORY</h3><div class="sub">Trophies won, newest first, with the manager and his assistants</div>' +
+    `<button class="sm" id="htog" style="margin-top:10px">Assistant coaches: ${showAssist ? "ON" : "OFF"}</button>` +
+    (showAssist ? '<div class="sub" style="margin-top:6px">Before 1959 there is no assistant manager on record.</div>' : "") +
+    HIST.map(c => `<div class="hsec"><h4>${c.name}<span>${c.items.length}</span></h4>${c.sub ? `<div class="sub" style="margin:-4px 0 6px">${c.sub}</div>` : ""}` +
+      [...c.items].sort((x, y) => parseInt(y[0], 10) - parseInt(x[0], 10)).map(i => { const a = showAssist ? assistantsFor(i[0]) : "";
+        return `<div class="hrow"><b>${i[0]}</b><div>${i[1]}${i[2] ? `<i>${i[2]}</i>` : ""}${a ? `<i class="as">Assistants: ${a}</i>` : ""}</div></div>`; }).join("") + "</div>").join("") +
+    '<button class="go" style="width:100%;margin-top:16px" id="hclose">Close</button>';
+  $("hmodal").classList.add("on");
+  $("hbox").scrollTop = top;
+  $("htog").onclick = () => { showAssist = !showAssist; showHistory(true); };
+  $("hclose").onclick = () => $("hmodal").classList.remove("on");
+}
+$("hist").onclick = () => showHistory();
+$("hmodal").onclick = e => { if (e.target.id === "hmodal") $("hmodal").classList.remove("on"); };
+function fmt(iso, ds) {
+  const d = new Date(iso), timed = d.getHours() || d.getMinutes();
+  const o = ds === "full" ? { dateStyle: "full" } : { weekday: "short", day: "numeric", month: "short", year: "numeric" };
+  if (timed) { if (ds === "full") o.timeStyle = "short"; else { o.hour = "2-digit"; o.minute = "2-digit"; } }
+  return d.toLocaleString("en-GB", o);
+}
+function outcome(m) { return m.hs > m.as ? "W" : m.hs === m.as ? "D" : "L"; }
+
+function render() {
+  if (!cur()) sel = data.comps[0]?.id || null;
+  const hero = $("hero");
+  hero.style.backgroundImage = set.hero ? `url(${set.hero})` : "";
+  $("stad").style.display = set.hero ? "none" : "block";
+  $("logo").style.display = set.logo ? "block" : "none"; $("logo").src = set.logo || "";
+  $("bird").style.display = set.logo ? "none" : "block";
+  $("chips").innerHTML = data.comps.map(c => `<button class="chip${c.id === sel ? " on" : ""}" data-id="${c.id}">${TROPHY}${esc(c.name)}</button>`).join("");
+  document.querySelectorAll(".chip").forEach(b => b.onclick = () => { sel = b.dataset.id; render(); });
+  $("admin").hidden = !editing;
+  $("toggle").textContent = editing ? "Done" : "Edit";
+  const c = cur(); $("cur").textContent = c ? c.name : "";
+  const ms = c ? c.matches : [];
+  const hasScore = m => Number.isInteger(Number(m.hs)) && m.hs !== null && Number.isInteger(Number(m.as)) && m.as !== null;
+  const played = ms.filter(hasScore).sort((a, b) => new Date(a.date) - new Date(b.date));
+  const pending = ms.filter(m => !hasScore(m) && new Date(m.date).getTime() < Date.now()).sort((a, b) => new Date(a.date) - new Date(b.date));
+  const todo = ms.filter(m => !hasScore(m) && new Date(m.date).getTime() >= Date.now()).sort((a, b) => new Date(a.date) - new Date(b.date));
+  $("form").innerHTML = (played.length ? '<span class="l">FORM</span>' + played.slice(-5).map(m => `<div class="dot ${outcome(m)}">${outcome(m)}</div>`).join("") : "") +
+    '<span class="tbtns"><button class="tbtn" onclick="showTable(\'pl\')">PL table</button><button class="tbtn" onclick="showTable(\'cl\')">CL table</button></span>';
+  curPL = !!c && /premier league/i.test(c.name);
+  if (curPL && played.length) {
+    const w = played.filter(m => outcome(m) === "W").length, d = played.filter(m => outcome(m) === "D").length, l = played.length - w - d;
+    const gf = played.reduce((t, m) => t + m.hs, 0), ga = played.reduce((t, m) => t + m.as, 0);
+    const box = (v, k, c = "") => `<div class="${c}"><b>${v}</b><span>${k}</span></div>`;
+    $("stats").innerHTML = box(played.length, "P") + box(w, "W") + box(d, "D") + box(l, "L") + box(gf, "GF") + box(ga, "GA") + box((gf - ga > 0 ? "+" : "") + (gf - ga), "GD") + box(w * 3 + d, "PTS", "pt");
+  } else $("stats").innerHTML = "";
+  draw("results", played, true); draw("fixtures", todo, false);
+  $("pending-wrap").hidden = !pending.length;
+  draw("pending", pending, false);
+  drawNext("next", data.comps, false); drawNext("cnext", c ? [c] : [], true);
+}
+
+function drawNext(el, comps, scoped) {
+  let best = null;
+  comps.forEach(c => c.matches.forEach(m => { if (m.hs == null && new Date(m.date).getTime() >= Date.now() && (!best || new Date(m.date) < new Date(best.m.date))) best = { m, c }; }));
+  if (!best) {
+    $(el).innerHTML = scoped ? "" : '<div class="next" style="text-align:center"><small>NEXT MATCH</small><div class="cd" style="margin-top:8px">No future fixture is entered yet. Check the official fixture list or tap Edit to add one</div></div>';
+    return;
+  }
+  const { m, c } = best, home = m.ha === "H";
+  const days = Math.ceil((new Date(m.date) - Date.now()) / 864e5);
+  const cd = days > 1 ? `in <b>${days}</b> days` : days === 1 ? "<b>tomorrow</b>" : days === 0 ? "<b>today</b>" : "<b>awaiting result</b>";
+  const L = `<div class="t">${lfc}<br>Liverpool</div>`, O = `<div class="t">${badge(m.opp)}<br>${esc(m.opp)}</div>`;
+  const label = scoped ? `NEXT ${esc(c.name.toUpperCase())} MATCH` : `NEXT MATCH · ${esc(c.name.toUpperCase())}`;
+  $(el).innerHTML = `<div class="next"><small>${label}</small>
+    <div class="vs">${home ? L : O}<div class="mid">VS</div>${home ? O : L}</div>
+    <div class="cd">${fmt(m.date, "full")} · ${cd}</div></div>`;
+}
+
+function draw(id, list, isRes) {
+  if (!list.length) { $(id).innerHTML = '<div class="msg">No matches yet</div>'; return; }
+  let run = 0;
+  $(id).innerHTML = list.map(m => {
+    const home = m.ha === "H", o = isRes ? outcome(m) : "F";
+    const right = isRes ? `<div class="hawrap"><div class="score">${home ? m.hs + " - " + m.as : m.as + " - " + m.hs}</div>${stadium(m) ? `<div class="stad">${esc(stadium(m))}</div>` : ""}</div>` : `<div class="hawrap"><div class="ha">${home ? "HOME" : "AWAY"}</div>${stadium(m) ? `<div class="stad">${esc(stadium(m))}</div>` : ""}</div>`;
+    const teams = home ? `Liverpool v ${esc(m.opp)}` : `${esc(m.opp)} v Liverpool`;
+    if (isRes && curPL) run += m.hs > m.as ? 3 : m.hs === m.as ? 1 : 0;
+    const d = fmt(m.date, "medium") + (m.note ? " · " + esc(m.note) : "") + (isRes && curPL ? ` · <b>${run} ${run === 1 ? "pt" : "pts"}</b>` : "");
+    const ctl = editing ? `<div class="ctl"><button class="sm" data-badge="${esc(m.opp)}">Badge</button>${isRes ? "" : `<button class="sm" data-score="${m.id}">Score</button>`}<button class="sm del" data-del="${m.id}">✕</button></div>` : "";
+    return `<div class="row ${o}"><div class="info"><div class="teams">${teams}</div><div class="sub">${d}</div></div>${right}${ctl}</div>`;
+  }).join("");
+  document.querySelectorAll(`#${id} [data-del]`).forEach(b => b.onclick = () => { cur().matches = cur().matches.filter(m => m.id !== b.dataset.del); save(); });
+  document.querySelectorAll(`#${id} [data-badge]`).forEach(b => b.onclick = () => { picFor = { type: "crest", k: key(b.dataset.badge) }; $("pic").click(); });
+  document.querySelectorAll(`#${id} [data-score]`).forEach(b => b.onclick = () => {
+    const p = (prompt("Final score, Liverpool first (e.g. 2-1)") || "").match(/^\s*(\d+)\s*[-:]\s*(\d+)\s*$/);
+    if (!p) return;
+    const m = cur().matches.find(m => m.id === b.dataset.score); m.hs = +p[1]; m.as = +p[2]; save();
+  });
+}
+
+function shrink(file, max, q, cb, type = "image/jpeg") {
+  const r = new FileReader();
+  r.onload = () => { const i = new Image(); i.onload = () => {
+    const s = Math.min(1, max / Math.max(i.width, i.height)), c = document.createElement("canvas");
+    c.width = i.width * s; c.height = i.height * s; c.getContext("2d").drawImage(i, 0, 0, c.width, c.height);
+    cb(c.toDataURL(type, q)); }; i.src = r.result; };
+  r.readAsDataURL(file);
+}
+$("pic").onchange = e => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f || !picFor) return;
+  if (picFor.type === "logo") shrink(f, 300, .9, u => { set.logo = u; saveSet(); }, "image/png");
+  else if (picFor.type === "hero") shrink(f, 1200, .7, u => { set.hero = u; saveSet(); });
+  else shrink(f, 120, .85, u => { set.crests[picFor.k] = u; saveSet(); });
+};
+$("himg").onclick = () => { picFor = { type: "hero" }; $("pic").click(); };
+$("limg").onclick = () => { picFor = { type: "logo" }; $("pic").click(); };
+$("anthem").onclick = () => $("modal").classList.add("on");
+$("mclose").onclick = () => $("modal").classList.remove("on");
+$("hreset").onclick = () => { set.hero = ""; set.logo = ""; saveSet(); };
+$("toggle").onclick = () => { editing = !editing; render(); };
+$("addc").onclick = () => { const n = $("cname").value.trim(); if (!n) return; const id = "c" + Date.now(); data.comps.push({ id, name: n, matches: [] }); sel = id; $("cname").value = ""; save(); };
+$("addm").onclick = () => {
+  const c = cur(), d = $("mdate").value, o = $("mopp").value.trim();
+  if (!c || !d || !o) { alert("Pick a competition, date and opponent."); return; }
+  const a = $("ms1").value, b = $("ms2").value, sc = a !== "" && b !== "";
+  c.matches.push({ id: "m" + Date.now(), date: d, opp: o, ha: $("mha").value, hs: sc ? +a : null, as: sc ? +b : null, stad: $("mstad").value.trim() });
+  ["mopp", "mstad", "ms1", "ms2"].forEach(i => $(i).value = ""); save();
+};
+$("delc").onclick = () => { if (cur() && confirm("Delete " + cur().name + " and all its matches?")) { data.comps = data.comps.filter(c => c.id !== sel); save(); } };
+$("exp").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify({ ...data, settings: set }, null, 2)], { type: "application/json" })); a.download = "lfc-backup.json"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); };
+$("imp").onclick = () => $("file").click();
+$("file").onchange = e => { const f = e.target.files[0]; if (!f) return; f.text().then(t => { try { const d = JSON.parse(t); if (d && Array.isArray(d.comps) && d.comps.every(c => c && typeof c.name === "string" && Array.isArray(c.matches))) {
+        if (d.settings && typeof d.settings === "object") { set = { crests: d.settings.crests || {}, hero: d.settings.hero || "", logo: d.settings.logo || "" }; saveSet(); }
+        delete d.settings; data = migrate(d); sel = data.comps[0]?.id || null; save(); alert("Backup imported successfully.");
+      } else { alert("This backup does not contain valid competition data."); } } catch (x) { alert("Invalid file"); } }); };
+try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
+
+render();
+
+// Automatically merge the latest published football-data.org feed.
+// The API token is used only by GitHub Actions; it is never exposed in this page.
+async function syncAutomaticFixtures() {
+  const status = $("feed-status");
+  try {
+    const response = await fetch("./data/fixtures.json?ts=" + Date.now(), { cache: "no-store" });
+    if (!response.ok) throw new Error("Feed not published yet");
+    const feed = await response.json();
+    if (!Array.isArray(feed.matches)) throw new Error("Invalid fixture feed");
+
+    const groups = new Map();
+    for (const match of feed.matches) {
+      const compName = match.competition || "Other";
+      if (!groups.has(compName)) groups.set(compName, []);
+      groups.get(compName).push({
+        id: "api-" + match.id,
+        date: match.date,
+        opp: match.opponent,
+        ha: match.venue === "HOME" ? "H" : "A",
+        hs: match.liverpoolScore === null ? null : Number(match.liverpoolScore),
+        as: match.opponentScore === null ? null : Number(match.opponentScore),
+        stad: match.venueName || "",
+        note: match.matchday ? "Matchday " + match.matchday : ""
+      });
+    }
+
+    // Replace only competitions managed by the automatic feed; keep custom/manual competitions.
+    const autoNames = new Set(groups.keys());
+    data.comps = data.comps.filter(c => !c.autoFeed || autoNames.has(c.name));
+    for (const [name, matches] of groups) {
+      let comp = data.comps.find(c => c.name === name);
+      if (!comp) {
+        comp = { id: "auto-" + name.toLowerCase().replace(/[^a-z0-9]+/g, "-"), name, matches: [], autoFeed: true };
+        data.comps.push(comp);
+      }
+      comp.matches = matches;
+      comp.autoFeed = true;
+    }
+    try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
+    render();
+    const updated = feed.updatedAt ? new Date(feed.updatedAt).toLocaleString() : "recently";
+    status.textContent = "Automatic fixtures/results · updated " + updated + " · football-data.org";
+  } catch (error) {
+    status.textContent = "Automatic feed unavailable — showing saved fixtures. " + (error.message || "");
+  }
+}
+syncAutomaticFixtures();
+setInterval(syncAutomaticFixtures, 10 * 60 * 1000);
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") document.querySelectorAll(".modal.on").forEach(m => m.classList.remove("on"));
+});
+setInterval(() => { drawNext("next", data.comps, false); const c = cur(); drawNext("cnext", c ? [c] : [], true); }, 60000);
+</script>
+</body>
+</html>
